@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Facility</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            color:#333;
+        }
+        header{
+            background: linear-gradient(135deg, #1e3c72,#2a5298);
+            color:white;
+            padding:20px 10px;
+            text-align:center;
+        }
+        header h1{
+            font-size:2.2rem;
+            margin-bottom:5px;
+        }
+        header p{
+            font-size:1rem;
+            opacity:0.9;
+        }
+        .container{
+            width:90%;
+            max-width:5100px;
+            margin:30px auto;
+        }
+        .section{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            margin-bottom:25px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.1);
+        }
+        .section h2{
+            margin-bottom:15px;
+            color:#1e3c72;
+        }
+        .section p{
+            line-height:1.6;
+        }
+        .services{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap:20px;
+        }
+        .card{
+            background:#f9f9f9;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        }
+        .card h3{
+            margin-bottom:10px;
+            color:#2a5298;
+        }
+        .rules ul{
+            margin-left:20px;
+            line-height:1.8;
+        }
+        footer{
+            text-align:center;
+            padding:15px;
+            background:#1e3c72;
+            color:white;
+        }
+      .imag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 35px 20px 0;
+}
+        @media(max-width:600px){
+            header h1{
+                font-size:1.6rem;
+            }
+        }
+        .imghead{
+        width:100%;
+        max-width: 1370px;
+        height: 450px;
+        border-radius: 10px;
+        object-fit: cover; 
+        }
+        @media(max-width:600px){
+        .imag{
+        display: flex;}
+        .imag iframe {
+        width: 100%;
+        height: 250px;
+        border-radius: 10px;}
+         .imghead {
+        height: 220px;
+    }}
+        .imghead:hover{
+          transform: translateY(-5px);
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+        }
+    </style>
+</head>
+<body>
+<header>
+    <marquee behavior="scroll" direction="left" scrollamount="10">
+        
+    <h1>H1 Hostel</h1>
+    <h2>(Mega Boys Hostel)</h2>
+    <p>Safe, Comfortable & Affordable Living</p>
+    </marquee>
+</header>
+<div class="imag">
+    <img src="photo.jpg" class="imghead" >
+    <iframe 
+  src="https://www.google.com/maps/embed?pb=YOUR_CODE_HERE"
+  width="600" height="450" style="border:0;" 
+  loading="lazy">
+</iframe>
+</div>
+<div class="container">
+    <div class="section">
+        
+        <h2>About Our Hostel</h2>
+        <p>
+            Our hostel provides a safe, clean, and friendly environment for students. 
+            We focus on discipline, comfort, and convenience to help students concentrate 
+            on their studies while enjoying a homely atmosphere.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Hostel Services</h2>
+        <div class="services">
+            <div class="card">
+                <h3>Wi‑Fi Facility</h3>
+                <p>High-speed internet access available 24/7 for study and online learning.</p>
+            </div>
+            <div class="card">
+                <h3>Mess Facility</h3>
+                <p>Nutritious and hygienic meals served daily with a fixed menu.</p>
+            </div>
+            <div class="card">
+                <h3>Laundry Service</h3>
+                <p>Regular laundry service provided for students at affordable charges.</p>
+            </div>
+            <div class="card">
+                <h3>24x7 Security</h3>
+                <p>CCTV surveillance and security staff to ensure complete safety.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section rules">
+        <h2>Hostel Rules & Regulations</h2>
+        <ul>
+            <li>Strict discipline must be maintained inside the hostel premises.</li>
+            <li>Smoking (<strike>cigarette</strike>) and consumption of <strike>alcohol</strike> are strictly prohibited.</li>
+            <li>Students must return to the hostel before the specified curfew time.</li>
+            <li>Visitors are not allowed inside rooms without permission.</li>
+            <li>Students are responsible for keeping their rooms clean.</li>
+        </ul>
+    </div>
+   <div class="section">
+     <h2>Select your Hostel Room</h2>
+   <select name="rooms"  id="languages" multiple size="3">
+  <option value="single">Single Seater (10000)</option>
+  <option value="double">Double Seater (6000)</option>
+  <option value="triple">Triple Seater (4000)</option>
+</select>
+   </div>
+<div class="section">
+    <fieldset>
+    <legend>Enter and Exit Form</legend>
+    <a href="login.html" style="padding-left:2px;">
+        <button value="Leave Form">Leave Form</button> </a>
+    </fieldset>
+</div>
+</div>
+<footer>
+    <p>&copy; 2026 H1 Hostel. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

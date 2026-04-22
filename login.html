@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Login & Signup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#5d87d3,#2121a6);
+}
+
+.container{
+    width:360px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#1e3c72;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#1e3c72;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#1e3c72;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#2a5298;
+}
+
+.toggle{
+    text-align:center;
+    margin-top:15px;
+    cursor:pointer;
+    color:#1e3c72;
+    font-size:14px;
+}
+
+.toggle:hover{
+    text-decoration:underline;
+}
+
+.hidden{
+    display:none;
+}
+
+.captchaBox{
+    background:#f2f2f2;
+    padding:8px;
+    border-radius:5px;
+    text-align:center;
+    font-weight:bold;
+    margin-top:8px;
+    letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+        <h2>Student Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email" >
+        <input type="password" id="loginPass" placeholder="Password">
+
+        <div class="captchaBox" id="captchaQuestion"></div>
+        <input type="number" id="captchaAnswer" placeholder="Enter Captcha Answer">
+
+        <button onclick="validateLogin()">Login</button>
+
+        <div class="toggle" onclick="showSignup()">
+            Don't have an account? Signup
+        </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="hidden">
+        <h2>Create Account</h2>
+
+        <input type="text" id="signupName" placeholder="Full Name">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPass" placeholder="Password">
+        <input type="password" id="signupConfirmPass" placeholder="Confirm Password">
+
+        <button onclick="signupUser()">Signup</button>
+
+        <div class="toggle" onclick="showLogin()">
+            Already have an account? Login
+        </div>
+    </div>
+
+</div>
+
+<script>
+let num1, num2, correctAnswer;
+
+// CAPTCHA
+function generateCaptcha(){
+    num1 = Math.floor(Math.random()*10)+1;
+    num2 = Math.floor(Math.random()*10)+1;
+    correctAnswer = num1 + num2;
+
+    document.getElementById("captchaQuestion").innerHTML =
+        num1 + " + " + num2 + " = ?";
+}
+generateCaptcha();
+// SIGNUP FUNCTION
+function signupUser(){
+
+    let name = document.getElementById("signupName").value;
+    let email = document.getElementById("signupEmail").value;
+    let pass = document.getElementById("signupPass").value;
+    let confirmPass = document.getElementById("signupConfirmPass").value;
+
+    if(name === "" || email === "" || pass === "" || confirmPass === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    if(pass !== confirmPass){
+        alert("Passwords do not match!");
+        return;
+    }
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", pass);
+    alert("Signup Successful! Please login.");
+    showLogin();
+}
+
+
+// LOGIN FUNCTION
+function validateLogin(){
+
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPass").value;
+    let userAnswer = document.getElementById("captchaAnswer").value;
+
+    if(email === "" || pass === ""){
+        alert("Please enter Email and Password");
+        return;
+    }
+
+    if(userAnswer === ""){
+        alert("Please solve the captcha");
+        return;
+    }
+
+    if(parseInt(userAnswer) !== correctAnswer){
+        alert("Wrong Captcha! Try again");
+        generateCaptcha();
+        document.getElementById("captchaAnswer").value="";
+        return;
+    }
+
+    let storedEmail = localStorage.getItem("userEmail");
+    let storedPass = localStorage.getItem("userPassword");
+
+    if(email === storedEmail && pass === storedPass){
+        alert("Login Successful!");
+        window.location.href = "LeaveForm.html"; // Change if needed
+    }
+    else{
+        alert("Invalid Email or Password!");
+    }
+}
+
+
+// TOGGLE FUNCTIONS
+function showSignup(){
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.remove("hidden");
+}
+
+function showLogin(){
+    document.getElementById("signupForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

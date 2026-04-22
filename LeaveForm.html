@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter & Exit Form</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("back.jpg") no-repeat center center/cover;
+    backdrop-filter: blur(7px);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+fieldset {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+    padding: 20px 30px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+legend {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, textarea {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: rgb(145, 145, 231);
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(120, 120, 210);
+}
+
+</style>
+</head>
+
+<body>
+<fieldset>
+<legend>Enter and Exit Form</legend>
+
+<form id="leaveForm" autocomplete="on">
+
+<label for="name">Student Name</label>
+<input id="name" name="name" placeholder="Name" type="text" required>
+
+<label for="studentId">Student ID</label>
+<input id="studentId" name="studentId" placeholder="Student ID" type="number" required>
+
+<label for="exitDate">Exit Date</label>
+<input id="exitDate" name="exitDate" type="date" required>
+
+<label for="returnDate">Return Date</label>
+<input id="returnDate" name="returnDate" type="date" required>
+
+<label for="phone">Phone Number</label>
+<input id="phone" name="phone" placeholder="98765-43210" type="tel" 
+       pattern="[0-9]{5}-[0-9]{5}" required>
+
+<label for="email">Email Address</label>
+<input id="email" name="email" placeholder="name@nitkkr.ac.in" type="email"
+       pattern=".+@nitkkr\.ac\.in" required>
+
+<label for="reason">Reason</label>
+<textarea id="reason" name="reason" placeholder="Enter Your Reason" rows="4"></textarea>
+
+<button type="submit">Submit</button>
+
+</form>
+</fieldset>
+
+<script>
+document.getElementById("leaveForm").addEventListener("submit", function(e) {
+    const exitDate = new Date(document.getElementById("exitDate").value);
+    const returnDate = new Date(document.getElementById("returnDate").value);
+
+    if (returnDate < exitDate) {
+        alert("Return date must be after Exit date!");
+        e.preventDefault();
+        return;
+    }
+
+    alert("Form Submitted Successfully!");
+});
+</script>
+
+</body>
+</html>
